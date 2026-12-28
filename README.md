@@ -26,7 +26,7 @@ O receptor gravou o pedido, mas a resposta se perdeu. O que acontece se o emisso
 | [Webhook Lab](https://github.com/Yann-Xavier/webhook-lab) | Quatro entregas simultâneas do mesmo evento resultam em uma gravação no SQLite. | O ID vale para o banco inteiro. A primeira mensagem prevalece. |
 | [Outbox Lab](https://github.com/Yann-Xavier/Outbox-Lab) | O supervisor acompanha o tempo desde a última tentativa com resultado gravado. Se o envio trava após o receptor abrir o chamado, o evento fica em revisão. | Um envio lento também pode exceder o prazo. Encerrar o worker não desfaz a operação remota. |
 
-Os três laboratórios usam Python e SQLite em ambiente local. Os [testes de supervisão da v1.5](https://github.com/Yann-Xavier/Outbox-Lab/blob/v1.5/test_supervisor.py) mostram como reproduzir a interrupção e conferir quais eventos o worker envia na retomada.
+Os três laboratórios usam Python e SQLite em ambiente local. O GitHub Actions executa os testes de cada projeto. Os [testes de supervisão da v1.5](https://github.com/Yann-Xavier/Outbox-Lab/blob/v1.5/test_supervisor.py) mostram como reproduzir a interrupção e conferir quais eventos o worker envia na retomada.
 
 ## Como desenvolvo
 
@@ -38,7 +38,7 @@ Os três laboratórios usam Python e SQLite em ambiente local. Os [testes de sup
 
 ## Conhecimentos e ferramentas
 
-- **Integrações e automação:** APIs REST, Python, JavaScript, SQL, SQLite e GitHub Actions.
+- **Integrações e automação:** APIs REST, webhooks, Python, FastAPI, JavaScript, SQL, SQLite e GitHub Actions.
 - **IA aplicada:** arquitetura de agentes, engenharia de prompts, avaliação, guardrails e defesa contra prompt injection.
 - **Operações e dados:** indicadores, dashboards, análise de causa raiz e melhoria contínua.
 - **Liderança:** desenvolvimento de pessoas, Customer Success, suporte técnico e gestão de prioridades.
