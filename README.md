@@ -18,12 +18,15 @@ Este perfil reúne projetos pessoais e independentes, construídos com dados sin
 
 ## Projetos em destaque
 
-| Projeto | Problema demonstrado | Tecnologias e testes | Limites |
-| --- | --- | --- | --- |
-| [Webhook Lab](https://github.com/Yann-Xavier/webhook-lab) | Idempotência quando um webhook é reenviado ou entregue concorrentemente. | Python, FastAPI, SQLite e pytest. | Execução local; não cobre autenticação, filas ou política de retries do emissor. |
-| [Outbox Lab](https://github.com/Yann-Xavier/Outbox-Lab) | Gravação atômica do evento e da intenção de entrega, recuperação de pendências e reentrega após perda de confirmação. | Python, SQLite e unittest. | Um único worker e receptor simulado; deduplicação durável em produção fica fora do escopo. |
+O receptor gravou o pedido, mas a resposta se perdeu. O que acontece se o emissor tentar de novo? Comece pelo Delivery Lab para acompanhar o fluxo completo.
 
-Os laboratórios exploram lados complementares de uma integração: o envio confiável e o recebimento idempotente. Eles não representam sistemas de produção nem demonstram escala distribuída.
+| Projeto | Experimento | Limite da demonstração |
+| --- | --- | --- |
+| [Delivery Lab](https://github.com/Yann-Xavier/delivery-lab) | Um proxy descarta a resposta HTTP. O receptor reconhece a nova tentativa pelo ID e pelo conteúdo. Se o mesmo ID chegar com outro conteúdo, o receptor devolve 409 e preserva o original. | Um worker, sem autenticação ou limite de tentativas. |
+| [Webhook Lab](https://github.com/Yann-Xavier/webhook-lab) | Quatro entregas simultâneas do mesmo evento resultam em uma gravação no SQLite. | O ID vale para o banco inteiro. A primeira mensagem prevalece. |
+| [Outbox Lab](https://github.com/Yann-Xavier/Outbox-Lab) | O supervisor acompanha o tempo desde a última tentativa com resultado gravado. Se o envio trava após o receptor abrir o chamado, o evento fica em revisão. | Um envio lento também pode exceder o prazo. Encerrar o worker não desfaz a operação remota. |
+
+Os três laboratórios usam Python e SQLite em ambiente local. Os [testes de supervisão da v1.5](https://github.com/Yann-Xavier/Outbox-Lab/blob/v1.5/test_supervisor.py) mostram como reproduzir a interrupção e conferir quais eventos o worker envia na retomada.
 
 ## Como desenvolvo
 
